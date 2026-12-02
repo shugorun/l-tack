@@ -33,17 +33,36 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | Cursor | Claude Code |
 | --- | --- |
 | `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. Drop `-fast`. |
-| A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
+| A `gemini-*` slug | `codex <effort>` with the slug's effort. See Codex seats. |
+| Another non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
 | `auto` or `inherit-parent` | Omit `model`. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.claude/rules/pstack-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
 | A role value `<model> <effort>`, such as `opus high` | `model: "opus"` and `effort: "high"`. |
+| A role value `codex <effort>`, such as `codex high` | A Codex seat. See Codex seats. |
+
+## Codex seats
+
+A Codex seat runs the Codex CLI in place of an `Agent`. Codex is another vendor than Claude, so it passes every vendor check, such as the arena judge's, and fills any step that asks for another vendor's model. Codex is ready when `codex login status` exits 0 and, on Windows, `~/.codex/config.toml` sets `sandbox` under `[windows]`. Without that line Codex runs every seat read-only, even with `-s workspace-write`. When Codex is not ready, run the seat as `inherit-parent` and say so.
+
+Spawn each seat with one `Bash` call and `run_in_background: true`, in the same message as the other seats:
+
+```bash
+codex exec -C <dir> -s <sandbox> --skip-git-repo-check -c model_reasoning_effort=<effort> -o <dir>.md - <<'BRIEF'
+<the seat's whole brief>
+BRIEF
+```
+
+- `<dir>` is an absolute path to the seat's worktree or output folder, outside the system temp folder, because a writing seat can write anywhere in it. Make it yourself, with `git worktree add` for a worktree, since only `Agent` makes one for you.
+- `<sandbox>` is `read-only` for a readonly role and `workspace-write` otherwise. `workspace-write` writes only `<dir>` and the system temp folder, with no network.
+- On Windows the seat runs as a separate sandbox user, which cannot run a tool installed for one user only, such as a per-user Git. Put what the seat must see, such as the scope's diff, in the brief.
+- When the call finishes, `<dir>.md` holds the seat's final message. A nonzero exit or an empty file is a dropout.
 
 ## setup-pstack
 
 Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, so `setup-pstack` writes its rule there. Follow its steps with these changes:
 
-- Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written.
-- Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` is `inherit-parent`.
+- Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written. When Codex is ready, as Codex seats defines it, `codex low` through `codex xhigh` are detected too. When it is logged in but its Windows sandbox is not set up, tell the user to set it up with the Codex Windows docs, <https://developers.openai.com/codex/windows>.
+- Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` is `codex xhigh`, or `inherit-parent` when Codex is not detected. A `codex` entry follows the rules for the Gemini 4 Neon entry it replaces, so `medium` writes `codex high`.
 - Write. Write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role from step 5. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
 
 ## Paths
