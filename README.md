@@ -1,22 +1,22 @@
 # s-tack
 
-s-tack は、[pstack](https://github.com/cursor/plugins/tree/main/pstack)（Lauren Tan / poteto 作、MIT）をフォークした、Windows で Claude Code を使うための自分用ハーネスです。中身を理解しながら、少しずつ自分の環境に合わせて書き換えています。出どころと変更履歴は [NOTICE.md](./NOTICE.md) にあります。
+s-tack is my Claude Code harness for Windows, forked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), MIT. I rework it step by step, learning how each part works as I fit it to my setup. [NOTICE.md](./NOTICE.md) records where it came from and what changed.
 
-- 前提：Windows、Git for Windows（Git Bash）、Node.js、GitHub CLI
-- 状態：v0.1.0。名前と導入方法だけを変えた段階で、中身はまだ pstack とほぼ同じです
+- Requires: Windows, Git for Windows (Git Bash), Node.js, GitHub CLI
+- Status: v0.1.0. Only the name and the install path have changed so far. The skills are still almost identical to pstack.
 
-## 導入（Claude Code）
+## Install (Claude Code)
 
 ```bash
 /plugin marketplace add shugorun/s-tack
 /plugin install s-tack@s-tack
 ```
 
-コマンドの前には `s-tack:` が付きます（例：`/s-tack:poteto-mode`）。
+Commands take an `s-tack:` prefix, such as `/s-tack:poteto-mode`.
 
 ---
 
-以下は上流の pstack の README です（未改変）。インストール手順や `pstack:` という表記は上流のものなので、s-tack では上の手順と `s-tack:` に読み替えてください。
+Below is the upstream pstack README, unchanged. Its install steps and `pstack:` prefix are upstream's. In s-tack, use the steps above and the `s-tack:` prefix.
 
 ---
 
