@@ -3,7 +3,7 @@
 s-tack is my Claude Code harness for Windows, forked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), MIT. I rework it step by step, learning how each part works as I fit it to my setup. [NOTICE.md](./NOTICE.md) records where it came from and what changed.
 
 - Requires: Windows, Git for Windows (Git Bash), Node.js, GitHub CLI
-- Status: v0.1.0. Only the name and the install path have changed so far. The skills are still almost identical to pstack.
+- Status: only the name, the install path and the update behavior have changed so far. The skills are still almost identical to pstack.
 
 ## Install (Claude Code)
 
@@ -17,6 +17,8 @@ In the terminal:
 In the Claude desktop app, open **Settings > Plugins**, click **Add**, add the GitHub repository `shugorun/s-tack` as a marketplace, then install **s-tack** from it.
 
 Commands take an `s-tack:` prefix, such as `/s-tack:poteto-mode`.
+
+s-tack sets no version, so every pushed commit is a new one. To update, run `claude plugin update s-tack@s-tack`.
 
 ---
 

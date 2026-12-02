@@ -15,6 +15,5 @@ git diff <first-commit> HEAD
 
 ## Changes from upstream
 
-| Version | Change |
-|---|---|
-| 0.1.0 | Renamed the plugin to `s-tack`, added a marketplace definition, made line endings LF on every checkout, and updated the `pstack:` command and agent prefixes to `s-tack:`. |
+- Renamed the plugin to `s-tack`, added a marketplace definition, made line endings LF on every checkout, and updated the `pstack:` command and agent prefixes to `s-tack:`.
+- Removed the pinned `version` from both manifests, so every pushed commit is a new version that installs can update to.

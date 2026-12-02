@@ -1,7 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "s-tack",
-  "version": "0.1.0",
   "description": "shugorun's Claude Code harness for Windows, forked from pstack by Lauren Tan (poteto). Rigorous agent workflows: go deep first, write less, verify against the real thing.",
   "author": {
     "name": "shugorun"
