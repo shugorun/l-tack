@@ -1,3 +1,25 @@
+# s-tack
+
+s-tack は、[pstack](https://github.com/cursor/plugins/tree/main/pstack)（Lauren Tan / poteto 作、MIT）をフォークした、Windows で Claude Code を使うための自分用ハーネスです。中身を理解しながら、少しずつ自分の環境に合わせて書き換えています。出どころと変更履歴は [NOTICE.md](./NOTICE.md) にあります。
+
+- 前提：Windows、Git for Windows（Git Bash）、Node.js、GitHub CLI
+- 状態：v0.1.0。名前と導入方法だけを変えた段階で、中身はまだ pstack とほぼ同じです
+
+## 導入（Claude Code）
+
+```bash
+/plugin marketplace add shugorun/s-tack
+/plugin install s-tack@s-tack
+```
+
+コマンドの前には `s-tack:` が付きます（例：`/s-tack:poteto-mode`）。
+
+---
+
+以下は上流の pstack の README です（未改変）。インストール手順や `pstack:` という表記は上流のものなので、s-tack では上の手順と `s-tack:` に読み替えてください。
+
+---
+
 # pstack
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.

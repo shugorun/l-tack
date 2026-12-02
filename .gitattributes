@@ -1,0 +1,15 @@
+# Keep LF in the repository and in every checkout, whatever core.autocrlf says.
+# Git for Windows defaults to autocrlf=true, which would turn LF into CRLF on
+# checkout and break bash scripts (.sh) and shebang files on another PC.
+* text=auto eol=lf
+
+# Windows-only scripts need CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
