@@ -7,10 +7,14 @@ s-tack is my Claude Code harness for Windows, forked from [pstack](https://githu
 
 ## Install (Claude Code)
 
+In the terminal:
+
 ```bash
 /plugin marketplace add shugorun/s-tack
 /plugin install s-tack@s-tack
 ```
+
+In the Claude desktop app, open **Settings > Plugins**, click **Add**, add the GitHub repository `shugorun/s-tack` as a marketplace, then install **s-tack** from it.
 
 Commands take an `s-tack:` prefix, such as `/s-tack:poteto-mode`.
 
