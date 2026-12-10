@@ -59,9 +59,16 @@ If the human brings an idea, a need goes into `needs.md` with `- Evidence: human
 - What is known: <how well known this need is>
 - Why it was given up: <why existing work has not solved it, and whether that can be removed now>
 - Value if solved: practical <…> / intellectual <…> / surprise <…> (not an AND condition; do not score)
+- Contribution: <if this need is met, who in the field decides or does what differently, what becomes possible that is not possible now, or which widely held belief falls. Name the people and the decision>
 ```
 
-4. Choose up to three needs. Choose by the value if solved and by whether the reason for giving up can be removed; do not drift toward small improvements that are likely to succeed. Write the reasons for the choice in `decisions.tsv`.
+4. Start one judge from a vendor other than the one that wrote the needs, and have it break each need's `Contribution` line. Instructions to the judge:
+
+> Break the Contribution line of each need. Do not give scores or impressions. Report only findings that can be checked: (a) the decision or practice it names is already settled by existing work or by common practice (paper title and where it says so, or the practice), (b) meeting the need would not change that decision, because the decision rests on something else (the steps of the argument), (c) the field is moving in a direction that makes the need moot (evidence), (d) the result would only be a new score or measurement that resolves no open question and changes no decision. If there are no findings, "none" is fine.
+
+   The main agent checks every finding the same way as the judge's findings in "4. Another model judges", and drops the ones that cannot be checked. Write the checked findings and the dropped count under the need in `needs.md` as `- Contribution check: <findings, or none>`.
+
+5. Choose up to three needs. Choose by the value if solved, by a `Contribution` that survived the check, and by whether the reason for giving up can be removed; do not drift toward small improvements that are likely to succeed. Write the reasons for the choice in `decisions.tsv`.
 
 ### 2. Survey prior work → `prior-art.md`
 
@@ -73,6 +80,8 @@ For each chosen need:
 4. Under a `## N1` heading, write the existing approaches, what each trades away, the strongest existing alternative, and what remains unsolved, all with evidence.
 
 If the need itself is already solved, reject it and write that in `decisions.tsv`.
+
+If what remains unsolved is narrower than the need (for example, existing work handles it per task and only the per-example case is open), the narrower problem is a new need. Write its own `Contribution` line and run the check of step 1.4 on it before step 3. If its contribution does not survive, drop it rather than generating ideas for it.
 
 ### 3. Redesign mechanisms → `candidates.md`
 
@@ -103,7 +112,7 @@ One idea has one mechanism. Split or drop an idea that adds several mechanisms t
 
 For each idea, start a judge from a vendor other than the generator's (Codex for Claude's ideas, Claude for Codex's, either for the human's). Instructions to the judge:
 
-> Break this idea. Do not give scores or impressions. Report only findings that can be checked: (a) existing work that already applies the same mechanism to the same need (paper title and where it says so), (b) evidence that a well-tuned existing alternative gives the same result, (c) a counterexample or a derivation error showing the mechanism does not meet the need (the steps, or a small computation that checks it), (d) a reason the claimed difference can be explained by something other than the mechanism. If there are no findings, "none" is fine.
+> Break this idea. Do not give scores or impressions. Report only findings that can be checked: (a) existing work that already applies the same mechanism to the same need (paper title and where it says so), (b) evidence that a well-tuned existing alternative gives the same result, (c) a counterexample or a derivation error showing the mechanism does not meet the need (the steps, or a small computation that checks it), (d) a reason the claimed difference can be explained by something other than the mechanism, (e) a reason that even full success would change no decision, capability, or belief in the field: name the decision or practice and show why this result cannot move it, or show that the result is only a new score that resolves no open question. If there are no findings, "none" is fine.
 
 The main agent checks every finding. For a paper finding, fetch the full text, have a reader confirm it, and add it as evidence. Run a computational finding on the CPU or the local GPU (30 minutes or less per run). Drop findings that cannot be checked and write how many were dropped.
 
@@ -116,7 +125,7 @@ The main agent checks every finding. For a paper finding, fetch the full text, h
 
 From the checked findings, write the `Status` in `candidates.md`.
 
-- `reject — <reason> [E#]`: a checked finding shows equivalence to an existing method, substantially the same claim as existing work, comprehensive inferiority in a fair comparison, or that a premise the claim needs does not hold, and the idea has no other contribution.
+- `reject — <reason> [E#]`: a checked finding shows equivalence to an existing method, substantially the same claim as existing work, comprehensive inferiority in a fair comparison, that a premise the claim needs does not hold, or that even full success would change nothing in the field, and the idea has no other contribution.
 - `hold — <next investigation or experiment needed>`: the evidence is insufficient. Insufficient evidence is never a reason to reject.
 - `continue — <remaining uncertainty>`: everything else.
 
