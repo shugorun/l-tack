@@ -1,28 +1,28 @@
-# s-tack
+# l-tack
 
-s-tack is my Claude Code harness for Windows, forked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), MIT. I rework it step by step, learning how each part works as I fit it to my setup. [NOTICE.md](./NOTICE.md) records where it came from and what changed.
+l-tack is my research harness for Claude Code on Windows. It is forked from [s-tack](https://github.com/shugorun/s-tack), my software harness, which is forked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), MIT. It keeps pstack's way of verifying work and rewrites the rest for research. [NOTICE.md](./NOTICE.md) records where it came from and what changed.
 
-- Requires: Windows, Git for Windows (Git Bash), Node.js, GitHub CLI
-- Status: only the name, the install path and the update behavior have changed so far. The skills are still almost identical to pstack.
+- Requires: Windows, Git for Windows (Git Bash), Python 3 with `pyyaml` and `pypdf`, the Codex CLI, GitHub CLI
+- Status: v0. One research skill, [`/l-tack:research`](./skills/research/SKILL.md), and one improvement skill, [`/l-tack:improve`](./skills/improve/SKILL.md). The pstack skills are still there, almost unchanged. The design is in [docs/design/v0-decisions.md](./docs/design/v0-decisions.md).
+- Research records do not live here. They live in a private research repository, and every run records the l-tack commit it used.
+- Language: everything in this repository is in English, including code, docs, commit messages, issues, and pull requests. A research run writes its records in the language its human uses, while the record keys and state words stay in English.
 
 ## Install (Claude Code)
 
 In the terminal:
 
 ```bash
-/plugin marketplace add shugorun/s-tack
-/plugin install s-tack@s-tack
+/plugin marketplace add shugorun/l-tack
+/plugin install l-tack@l-tack
 ```
 
-In the Claude desktop app, open **Settings > Plugins**, click **Add**, add the GitHub repository `shugorun/s-tack` as a marketplace, then install **s-tack** from it.
+In the Claude desktop app, open **Settings > Plugins**, click **Add**, add the GitHub repository `shugorun/l-tack` as a marketplace, then install **l-tack** from it.
 
-Commands take an `s-tack:` prefix, such as `/s-tack:poteto-mode`.
-
-s-tack sets no version, so every pushed commit is a new one. To update, run `claude plugin update s-tack@s-tack`.
+Commands take an `l-tack:` prefix, such as `/l-tack:research`. l-tack sets no version, so every pushed commit is a new one. To update, run `claude plugin update l-tack@l-tack`.
 
 ---
 
-Below is the upstream pstack README, unchanged. Its install steps and `pstack:` prefix are upstream's. In s-tack, use the steps above and the `s-tack:` prefix.
+Below is the upstream pstack README, unchanged. Its install steps and `pstack:` prefix are upstream's. In l-tack, use the steps above and the `l-tack:` prefix.
 
 ---
 

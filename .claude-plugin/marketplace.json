@@ -1,13 +1,13 @@
 {
-  "name": "s-tack",
+  "name": "l-tack",
   "owner": {
     "name": "shugorun"
   },
   "plugins": [
     {
-      "name": "s-tack",
+      "name": "l-tack",
       "source": "./",
-      "description": "shugorun's Claude Code harness for Windows, forked from pstack by Lauren Tan (poteto)."
+      "description": "shugorun's research harness for Claude Code on Windows, forked from s-tack and pstack by Lauren Tan (poteto)."
     }
   ]
 }

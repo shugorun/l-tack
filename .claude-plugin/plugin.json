@@ -1,20 +1,20 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "s-tack",
-  "description": "shugorun's Claude Code harness for Windows, forked from pstack by Lauren Tan (poteto). Rigorous agent workflows: go deep first, write less, verify against the real thing.",
+  "name": "l-tack",
+  "description": "shugorun's research harness for Claude Code on Windows, forked from s-tack and pstack by Lauren Tan (poteto). Finds research ideas with the creative steps kept small and checked against full-text papers and another model.",
   "author": {
     "name": "shugorun"
   },
-  "homepage": "https://github.com/shugorun/s-tack",
-  "repository": "https://github.com/shugorun/s-tack",
+  "homepage": "https://github.com/shugorun/l-tack",
+  "repository": "https://github.com/shugorun/l-tack",
   "license": "MIT",
   "keywords": [
-    "s-tack",
+    "l-tack",
+    "research",
     "pstack",
     "claude-code",
     "windows",
-    "workflow",
-    "principles",
+    "verification",
     "subagents"
   ]
 }
