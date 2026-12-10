@@ -112,7 +112,7 @@ One idea has one mechanism. Split or drop an idea that adds several mechanisms t
 
 For each idea, start a judge from a vendor other than the generator's (Codex for Claude's ideas, Claude for Codex's, either for the human's). Instructions to the judge:
 
-> Break this idea. Do not give scores or impressions. Report only findings that can be checked: (a) existing work that already applies the same mechanism to the same need (paper title and where it says so), (b) evidence that a well-tuned existing alternative gives the same result, (c) a counterexample or a derivation error showing the mechanism does not meet the need (the steps, or a small computation that checks it), (d) a reason the claimed difference can be explained by something other than the mechanism, (e) a reason that even full success would change no decision, capability, or belief in the field: name the decision or practice and show why this result cannot move it, or show that the result is only a new score that resolves no open question. If there are no findings, "none" is fine.
+> Break this idea. Do not give scores or impressions. Report only findings that can be checked: (a) existing work that already applies the same mechanism to the same need (paper title and where it says so), (b) evidence that a well-tuned existing alternative gives the same result, (c) a counterexample or a derivation error showing the mechanism does not meet the need (the steps, or a small computation that checks it), (d) a reason the claimed difference can be explained by something other than the mechanism. If there are no findings, "none" is fine.
 
 The main agent checks every finding. For a paper finding, fetch the full text, have a reader confirm it, and add it as evidence. Run a computational finding on the CPU or the local GPU (30 minutes or less per run). Drop findings that cannot be checked and write how many were dropped.
 
@@ -125,7 +125,7 @@ The main agent checks every finding. For a paper finding, fetch the full text, h
 
 From the checked findings, write the `Status` in `candidates.md`.
 
-- `reject — <reason> [E#]`: a checked finding shows equivalence to an existing method, substantially the same claim as existing work, comprehensive inferiority in a fair comparison, that a premise the claim needs does not hold, or that even full success would change nothing in the field, and the idea has no other contribution.
+- `reject — <reason> [E#]`: a checked finding shows equivalence to an existing method, substantially the same claim as existing work, comprehensive inferiority in a fair comparison, or that a premise the claim needs does not hold, and the idea has no other contribution.
 - `hold — <next investigation or experiment needed>`: the evidence is insufficient. Insufficient evidence is never a reason to reject.
 - `continue — <remaining uncertainty>`: everything else.
 
